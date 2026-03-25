@@ -1,0 +1,25 @@
+(ns jank-callback-test.main)
+
+(cpp/raw "
+
+#include <iostream>
+
+void func1(){          
+  std::cout << \"Hello function pointer (C++) !\" << std::endl;
+}
+          
+void call_jank_func(jank::runtime::oref<jank::runtime::object> obj){
+  dynamic_call(obj);
+}
+
+void call_cpp_func(void (*fp)()){
+  fp();
+}
+")
+
+(defn hello []
+  (println "hello from jank callback!"))
+
+(defn -main [& args]
+  (cpp/call_cpp_func cpp/func1)
+  (cpp/call_jank_func hello))
